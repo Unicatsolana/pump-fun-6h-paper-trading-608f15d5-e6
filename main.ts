@@ -28,8 +28,12 @@
 // Local dev grades only chose between variants. They are not a
 // gap, not a rank prediction, and not evidence about the server
 // cutoff. Whether e6 crosses +108.675 SOL is a server number.
+// The shipped variant was the strongest local grade of the set
+// tried and kept every guardrail; the rejected variants and
+// their numbers are recorded in TEST_RESULTS.md.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
 
+// Wiring only: every trading decision lives in strategy.ts.
 await runBot({ onBatch: createStrategy(DEFAULT_PARAMS) });
